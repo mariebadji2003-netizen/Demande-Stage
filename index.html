@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Demande de stage – Sonatel & Yas</title>
+<meta name="claude:search" content="Site de demande de stage avec une page d’accueil proposant deux agences, Sonatel et Yas. Chaque agence ouvre un formulaire de candidature (informations personnelles, CV, lettre de motivation) avec un bouton Envoyer. Style simple et coloré, proche d’un portail de recrutement.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--tx:#1c1c1c;--mut:#666;--bd:#ddd;--son:#ff7900;--yas:#f5c400;--yastx:#1c1c1c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--card:#202020;--tx:#f1f1f1;--mut:#aaa;--bd:#3a3a3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141414;--card:#202020;--tx:#f1f1f1;--mut:#aaa;--bd:#3a3a3a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.8rem;margin:.2em 0}
+.sub{color:var(--mut);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ag{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer;transition:transform .15s}
+.ag:hover{transform:translateY(-3px)}
+.logo{width:72px;height:72px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;font-weight:800;font-size:1.6rem}
+.ag h2{margin:.2em 0}
+.ag p{color:var(--mut);margin:0}
+.back{display:inline-block;margin-bottom:12px;color:var(--mut);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.head .logo{margin:0;width:56px;height:56px;font-size:1.2rem}
+.head h1{font-size:1.4rem;margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{margin-top:20px;width:100%;padding:13px;border:0;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer}
+.err{color:#d33;font-size:.85rem;min-height:1.1em}
+.ok{text-align:center;padding:24px 8px}
+.ok .check{font-size:3rem}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var AG={
+ sonatel:{nom:"Sonatel",c:"#ff7900",t:"#fff",ini:"S",desc:"Opérateur télécoms – candidature de stage"},
+ yas:{nom:"Yas",c:"#f5c400",t:"#1c1c1c",ini:"Y",desc:"Opérateur télécoms – candidature de stage"}
+};
+var app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function home(){
+ var h='<h1>Demande de stage</h1><p class="sub">Choisissez l’agence à laquelle vous souhaitez postuler.</p><div class="grid">';
+ Object.keys(AG).forEach(function(k){var a=AG[k];
+  h+='<a class="ag" href="#'+k+'"><div class="logo" style="background:'+a.c+';color:'+a.t+'">'+a.ini+'</div><h2>'+a.nom+'</h2><p>'+a.desc+'</p></a>';});
+ app.innerHTML=h+'</div>';
+}
+function form(k){
+ var a=AG[k];
+ app.innerHTML='<a class="back" href="#accueil">← Retour à l’accueil</a><div class="card"><div class="head"><div class="logo" style="background:'+a.c+';color:'+a.t+'">'+a.ini+'</div><h1>Candidature de stage – '+a.nom+'</h1></div>'+
+ '<form id="f" novalidate>'+
+ '<div class="row"><div><label>Prénom *</label><input name="prenom" required></div><div><label>Nom *</label><input name="nom" required></div></div>'+
+ '<div class="row"><div><label>Email *</label><input type="email" name="email" required></div><div><label>Téléphone *</label><input type="tel" name="tel" required></div></div>'+
+ '<div class="row"><div><label>Établissement *</label><input name="etab" required></div><div><label>Niveau d’études *</label><select name="niveau" required><option value="">Choisir…</option><option>Licence 2</option><option>Licence 3</option><option>Master 1</option><option>Master 2</option><option>Autre</option></select></div></div>'+
+ '<div class="row"><div><label>Type de stage *</label><select name="type" required><option value="">Choisir…</option><option>Stage d’observation</option><option>Stage académique</option><option>Stage de fin d’études</option></select></div><div><label>Durée souhaitée *</label><select name="duree" required><option value="">Choisir…</option><option>1 mois</option><option>2 mois</option><option>3 mois</option><option>6 mois</option></select></div></div>'+
+ '<label>Date de début souhaitée</label><input type="date" name="debut">'+
+ '<label>Lettre de motivation * (PDF ou Word)</label><input type="file" name="lettre" accept=".pdf,.doc,.docx" required>'+
+ '<label>CV * (PDF ou Word)</label><input type="file" name="cv" accept=".pdf,.doc,.docx" required>'+
+ '<label>Message complémentaire</label><textarea name="msg" rows="3"></textarea>'+
+ '<div class="err" id="err"></div>'+
+ '<button class="btn" type="submit" style="background:'+a.c+';color:'+a.t+'">Envoyer ma candidature</button></form></div>';
+ document.getElementById("f").addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target,bad=[];
+  Array.prototype.forEach.call(f.elements,function(el){if(el.required&&!el.value)bad.push(el.name)});
+  if(bad.length){document.getElementById("err").textContent="Veuillez remplir tous les champs obligatoires (*).";return}
+  var prenom=f.prenom.value;
+  app.innerHTML='<div class="card ok"><div class="check">✅</div><h1>Candidature envoyée</h1><p>Merci '+esc(prenom)+', votre demande de stage chez '+a.nom+' a bien été enregistrée.</p><a class="back" href="#accueil">← Retour à l’accueil</a></div>';
+ });
+}
+function route(){
+ var k=location.hash.replace("#","");
+ if(AG[k])form(k);else home();
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
