@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Stage Express – Sonatel & Yas</title>
-<meta name="claude:search" content="Portail moderne de demande de stage avec une page d’accueil colorée présentant deux agences, Sonatel et Yas, et un formulaire de candidature en trois sections avec dépôt de CV et lettre de motivation.">
+<title>Stage Express – Sonatel & Sysroad</title>
+<meta name="claude:search" content="Portail moderne de demande de stage avec une page d’accueil colorée présentant deux agences, Sonatel et Sysroad, et un formulaire de candidature en trois sections avec dépôt de CV et lettre de motivation.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#fbf8f4;--card:#fff;--tx:#17141f;--mut:#6b6676;--bd:#e8e2da;--pri:#6c3cf0;--son:#ff7900;--son2:#ff3d00;--yas:#ffd400;--yas2:#ff9f00;color-scheme:light}
+:root{--bg:#fbf8f4;--card:#fff;--tx:#17141f;--mut:#6b6676;--bd:#e8e2da;--pri:#6c3cf0;--son:#ff7900;--son2:#ff3d00;--sys:#d4122e;--sys2:#1e5bb8;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110f18;--card:#1b1826;--tx:#f4f2f8;--mut:#a29cb3;--bd:#2f2a3d;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#110f18;--card:#1b1826;--tx:#f4f2f8;--mut:#a29cb3;--bd:#2f2a3d;color-scheme:dark}
 *{box-sizing:border-box}
@@ -24,7 +24,7 @@ nav a:hover,nav button:hover{color:var(--tx)}
 .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#2b1a6e,#6c3cf0 55%,#ff5e3a);padding:80px 0 90px;text-align:center}
 .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;animation:fl 8s ease-in-out infinite}
 .b1{width:220px;height:220px;background:var(--son);left:-60px;top:-40px}
-.b2{width:180px;height:180px;background:var(--yas);right:-40px;bottom:-50px;animation-delay:-3s}
+.b2{width:180px;height:180px;background:var(--sys);right:-40px;bottom:-50px;animation-delay:-3s}
 .b3{width:90px;height:90px;background:#fff;right:18%;top:30px;animation-delay:-5s;opacity:.2}
 @keyframes fl{50%{transform:translateY(24px) scale(1.06)}}
 .hero .w{position:relative}
@@ -93,7 +93,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--c1);box-sha
 <script>
 var AG={
  sonatel:{n:"Sonatel",i:"S",c1:"#ff7900",c2:"#fff",c3:"#ff3d00",d:"Premier opérateur télécoms du Sénégal. Rejoignez des équipes qui connectent le pays.",t:["Réseaux","Développement","Data","Marketing"]},
- yas:{n:"Yas",i:"Y",c1:"#ffd400",c2:"#17141f",c3:"#ff9f00",d:"Un opérateur jeune et dynamique. Apprenez dans un environnement innovant.",t:["Digital","Support","Commercial","Finance"]}
+ sysroad:{n:"Sysroad",i:"Sy",c1:"#1e5bb8",c2:"#fff",c3:"#d4122e",d:"Infrastructures IT et télécoms en Afrique de l’Ouest. Apprenez auprès d’experts.",t:["Cyber Security","Cloud","Fibre optique","Smart Building"]}
 };
 var app=document.getElementById("app");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -105,7 +105,7 @@ function home(){
  '<section id="ag"><div class="w"><h2 class="t">Choisissez votre agence</h2><p class="s">Cliquez sur l’agence qui vous intéresse.</p><div class="grid">';
  Object.keys(AG).forEach(function(k){var a=AG[k];
   h+='<a class="ag" href="#'+k+'" style="--c1:'+a.c1+';--c2:'+a.c2+';background:linear-gradient(135deg,'+a.c1+','+a.c3+')"><div class="lg">'+a.i+'</div><h3>'+a.n+'</h3><p>'+a.d+'</p><div class="chips">'+a.t.map(function(x){return'<span>'+x+'</span>'}).join("")+'</div><span class="go">Postuler chez '+a.n+' →</span></a>';});
- h+='</div></div></section><section id="et"><div class="w"><h2 class="t">Comment ça marche ?</h2><p class="s">Trois étapes simples.</p><div class="steps"><div class="st"><div class="n">1</div><h4>Choisissez</h4><p>Sélectionnez Sonatel ou Yas.</p></div><div class="st"><div class="n">2</div><h4>Remplissez</h4><p>Saisissez vos informations et votre parcours.</p></div><div class="st"><div class="n">3</div><h4>Envoyez</h4><p>Déposez CV et lettre, puis cliquez sur Envoyer.</p></div></div></div></section>'+
+ h+='</div></div></section><section id="et"><div class="w"><h2 class="t">Comment ça marche ?</h2><p class="s">Trois étapes simples.</p><div class="steps"><div class="st"><div class="n">1</div><h4>Choisissez</h4><p>Sélectionnez Sonatel ou Sysroad.</p></div><div class="st"><div class="n">2</div><h4>Remplissez</h4><p>Saisissez vos informations et votre parcours.</p></div><div class="st"><div class="n">3</div><h4>Envoyez</h4><p>Déposez CV et lettre, puis cliquez sur Envoyer.</p></div></div></div></section>'+
  '<footer><div class="w"><b>Stage Express</b><br>Votre passerelle vers le monde professionnel · © 2026</div></footer>';
  app.innerHTML=h;
 }
@@ -117,7 +117,7 @@ function form(k){
  app.innerHTML='<div style="'+st+'">'+head()+'<div class="banner"><div class="w"><div class="lg">'+a.i+'</div><div><h1>Candidature de stage chez '+a.n+'</h1><p>Remplissez le formulaire, cela prend moins de 3 minutes.</p><a class="back" href="#accueil">← Retour à l’accueil</a></div></div></div>'+
  '<div class="w"><form class="card" id="f" novalidate>'+
  '<div class="sec"><em>1</em>Informations personnelles</div><div class="row">'+inp("Prénom","prenom")+inp("Nom","nom")+inp("Email","email","email")+inp("Téléphone","tel","tel")+'</div>'+
- '<div class="sec"><em>2</em>Votre parcours</div><div class="row">'+inp("Établissement","etab")+sel("Niveau d’études","niveau",["Licence 2","Licence 3","Master 1","Master 2","Autre"])+sel("Type de stage","type",["Stage d’observation","Stage académique","Stage de fin d’études"])+sel("Durée souhaitée","duree",["1 mois","2 mois","3 mois","6 mois"])+'</div><label>Date de début souhaitée</label><input type="date" name="debut">'+
+ '<div class="sec"><em>2</em>Votre parcours</div><div class="row">'+sel("Niveau d’études","niveau",["Licence 2","Licence 3","Master 1","Master 2","Autre"])+sel("Type de stage","type",["Stage d’observation","Stage académique","Stage de fin d’études"])+sel("Durée souhaitée","duree",["1 mois","2 mois","3 mois","6 mois"])+'<div><label>Date de début souhaitée</label><input type="date" name="debut"></div></div>'+
  '<div class="sec"><em>3</em>Vos documents</div>'+drop("Lettre de motivation","lettre","✉️")+drop("CV","cv","📄")+
  '<label>Message complémentaire</label><textarea name="msg" rows="3" placeholder="Un mot pour appuyer votre candidature…"></textarea><div class="err" id="err"></div><button class="btn" type="submit">Envoyer ma candidature 🚀</button></form></div><footer><div class="w"><b>Stage Express</b><br>© 2026</div></footer></div>';
  var f=document.getElementById("f");
